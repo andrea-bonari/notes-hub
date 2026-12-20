@@ -5,7 +5,7 @@ import gb from './assets/gb.png';
 
 type color = "gray" | "red" | "orange" | "amber" | "yellow" | "lime" | "green" | "emerald" | "teal" | "cyan" | "sky" | "blue" | "indigo" | "violet" | "fuchsia" | "purple" | "pink" | "rose";
 
-const colors = ["red", "orange", "lime", "cyan", "sky", "green", "indigo", "violet", "teal", "fuchsia", "purple", "pink"] as const;
+const colors = ["red", "orange", "lime", "cyan", "sky", "green", "indigo", "violet", "teal", "fuchsia", "purple", "pink", "rose"] as const;
 const codeMap : Record<string, color> = { }
 
 interface RawCourse {
@@ -14,15 +14,16 @@ interface RawCourse {
             name: string;
             code: string[];
             description: string;
-            url: string;
+            url?: string;
+            projecturl?: string;
             year: number;
             credits: number;
+            projectcredits?: number;
 
             isEnglish?: boolean;
             isWIP?: boolean;
             isNotAvailable?: boolean;
-
-            isProject?: boolean;
+            isProjectNotAvailable?: boolean;
         }[]
     }
 }
